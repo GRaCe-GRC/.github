@@ -13,6 +13,16 @@ unless a repository provides its own.
 Use [Conventional Commits](https://www.conventionalcommits.org/):
 `feat: add risk scoring endpoint`, `fix(admin-console): correct pagination`.
 
+## Dependabot pull requests
+- Dependabot checks every repository weekly (Mondays) for Maven, npm, Docker and GitHub Actions
+  updates.
+- Minor and patch updates of an ecosystem come as one grouped pull request; each major update
+  comes on its own.
+- Their commits use the `chore(deps)` prefix (`chore(deps-dev)` for development dependencies) and
+  have no ticket id: an accepted exception to the commit convention.
+- Merge them like any other pull request: green checks, then a rebase merge.
+- Review major updates with care: read the release notes and check for breaking changes.
+
 ## Java / Spring Boot services
 - Java 21, Maven wrapper (`./mvnw verify` must pass locally).
 - Tests: JUnit 5; aim to cover new logic with unit tests.
